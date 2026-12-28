@@ -1,0 +1,20 @@
+<p>Products!!</p>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody >
+        @for(product of products;track product.id){
+            <tr [class.expensive]="product.price>20000">
+                <td>{{product.id}}</td>
+                <td>{{product.name}}</td>
+                <td>{{product.price}}</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

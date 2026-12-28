@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <link rel="stylesheet" href="../styles/common.css">
+    <link rel="stylesheet" href="../styles/userdetails.css">
+</head>
+<body>
+    <div class="page">
+        <div class="card dashboard-card">
+            <div class="header-row">
+                <div>
+                    <h2>User Management</h2>
+                    <p id="welcome" class="welcome-text"></p>
+                </div>
+                <button type="button" id="logoutBtn" class="btn logout-btn">Logout</button>
+            </div>
+
+            <div class="stat-card">
+                <div id="totalUsers" class="stat-count">0</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+
+            <div class="toolbar">
+                <h3 class="section-title">Registered Users</h3>
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="form-input search-input"
+                    placeholder="Search by name, email, or city..."
+                >
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>City</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+            </table>
+            <p id="emptyMessage" class="empty-msg"></p>
+        </div>
+    </div>
+    <script src="../scripts/userdetails.js"></script>
+</body>
+</html>

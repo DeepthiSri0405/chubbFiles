@@ -1,0 +1,793 @@
+
+/* ==============================
+   1. CSS VARIABLES
+================================= */
+
+:root {
+    --primary: #172554;
+    --secondary: #2563eb;
+    --accent: #f97316;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+}
+
+
+/* ==============================
+   2. GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ==============================
+   3. ANNOUNCEMENT BAR
+================================= */
+
+.announcement-bar {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+
+/* ==============================
+   4. HEADER AND NAVIGATION
+================================= */
+
+#main-header {
+    background-color: var(--white);
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    box-shadow: var(--shadow);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.main-navigation ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.main-navigation a {
+    color: var(--dark);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-navigation a:hover {
+    color: var(--accent);
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.header-link {
+    background-color: var(--light);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.header-link:hover {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+
+/* ==============================
+   5. COMMON BUTTON STYLING
+================================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   6. HERO SECTION
+================================= */
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 60px 8%;
+    gap: 40px;
+
+    background-color: #eff6ff;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content .subtitle {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+
+/* ==============================
+   7. CATEGORY SECTION
+================================= */
+
+.category-section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.category-section h2,
+.product-section h2,
+.specification-section h2,
+.review-section h2,
+.contact-section h2 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.category-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.category-card {
+    background-color: var(--white);
+    width: 220px;
+    padding: 15px;
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+}
+
+.category-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.category-card h3 {
+    margin: 12px 0;
+    color: var(--dark);
+}
+
+.category-card a {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.category-card a:hover {
+    color: var(--accent);
+}
+
+
+/* ==============================
+   8. FEATURED PRODUCTS
+================================= */
+
+.product-section {
+    padding: 55px 7%;
+    background-color: #eff6ff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading p {
+    color: var(--gray);
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--white);
+    width: 250px;
+    padding: 15px;
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    position: relative;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-info {
+    text-align: left;
+}
+
+.product-category {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.product-name {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.product-description {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: var(--accent);
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.price {
+    margin: 12px 0;
+}
+
+.price del {
+    color: var(--gray);
+    font-size: 13px;
+    margin-right: 8px;
+}
+
+.price strong {
+    color: var(--success);
+    font-size: 18px;
+}
+
+
+/* Product badges */
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 5px 9px;
+    border-radius: 5px;
+
+    color: var(--white);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.bestseller {
+    background-color: var(--accent);
+}
+
+.new-arrival {
+    background-color: var(--secondary);
+}
+
+.discount {
+    background-color: var(--success);
+}
+
+.unavailable {
+    background-color: var(--danger);
+}
+
+
+/* Add to cart button */
+
+.add-to-cart {
+    background-color: var(--primary);
+    color: var(--white);
+    width: 100%;
+    margin-top: 8px;
+}
+
+.add-to-cart:hover {
+    background-color: var(--accent);
+}
+
+.product-card button:disabled {
+    background-color: var(--gray);
+    color: var(--white);
+    cursor: not-allowed;
+    width: 100%;
+}
+
+
+/* ==============================
+   9. PRODUCT SPECIFICATIONS TABLE
+================================= */
+
+.specification-section {
+    padding: 55px 8%;
+}
+
+#product-specifications {
+    width: 100%;
+    border-collapse: collapse;
+
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+#product-specifications th {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px;
+    text-align: left;
+}
+
+#product-specifications td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+#product-specifications tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+
+/* ==============================
+   10. CUSTOMER REVIEWS
+================================= */
+
+.review-section {
+    padding: 55px 7%;
+    background-color: #eff6ff;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.review-card {
+    background-color: var(--white);
+    padding: 25px;
+    width: 280px;
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    text-align: center;
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+}
+
+.review-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.review-card p:last-child {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+
+/* ==============================
+   11. NEWSLETTER SECTION
+================================= */
+
+.newsletter-section {
+    background-color: var(--primary);
+    color: var(--white);
+
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.newsletter-section h2 {
+    margin-bottom: 10px;
+}
+
+.newsletter-section p {
+    margin-bottom: 20px;
+}
+
+#newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#newsletter-form input {
+    width: 300px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+    outline: none;
+}
+
+#newsletter-form button {
+    background-color: var(--accent);
+    color: var(--white);
+
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#newsletter-form button:hover {
+    background-color: #ea580c;
+}
+
+
+/* ==============================
+   12. CONTACT SECTION
+================================= */
+
+.contact-section {
+    padding: 55px 20px;
+}
+
+#contact-form {
+    max-width: 600px;
+    margin: auto;
+
+    background-color: var(--white);
+    padding: 30px;
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--dark);
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+#contact-form button {
+    width: 100%;
+}
+
+
+/* ==============================
+   13. FOOTER
+================================= */
+
+#main-footer {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 40px 7% 15px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+
+    margin-bottom: 30px;
+}
+
+.footer-container h2,
+.footer-container h3 {
+    margin-bottom: 15px;
+}
+
+.footer-container p {
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+.copyright {
+    text-align: center;
+
+    border-top: 1px solid #475569;
+    padding-top: 15px;
+
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   14. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    /* Header */
+
+    #main-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-navigation ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-actions {
+        justify-content: center;
+    }
+
+
+    /* Hero */
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-image img {
+        height: 220px;
+    }
+
+
+    /* Categories */
+
+    .category-container {
+        gap: 15px;
+    }
+
+
+    /* Products */
+
+    .product-container {
+        gap: 18px;
+    }
+
+
+    /* Tables */
+
+    .specification-section {
+        padding: 40px 4%;
+        overflow-x: auto;
+    }
+
+    #product-specifications {
+        min-width: 500px;
+    }
+
+
+    /* Newsletter */
+
+    #newsletter-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #newsletter-form input {
+        width: 100%;
+        max-width: 350px;
+    }
+
+
+    /* Footer */
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ==============================
+   15. SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 480px) {
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .main-navigation ul {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .hero-content h2 {
+        font-size: 26px;
+    }
+
+    .category-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .review-card {
+        width: 100%;
+    }
+
+    #contact-form {
+        padding: 20px;
+    }
+
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopCart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">ShopCart</a>
+        <button class="btn btn-light" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">
+          Cart <span class="badge text-bg-danger" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0">EXPLORE PRODUCTS</h1>
+        <button class="btn btn-outline-primary" id="refreshBtn">Refresh Products</button>
+      </div>
+
+      <div id="status" class="alert d-none" role="alert"></div>
+
+      <div id="loading" class="text-center py-5 d-none">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-secondary">Loading products...</p>
+      </div>
+
+      <section id="productList" class="row g-4"></section>
+    </main>
+
+    <div class="offcanvas offcanvas-end" id="cartPanel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cartItems" class="flex-grow-1"></div>
+        <div class="border-top pt-3 d-flex justify-content-between">
+          <strong>Total</strong>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./scripts/app.js" type="module"></script>
+  </body>
+</html>

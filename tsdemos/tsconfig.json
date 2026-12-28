@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    
+    "module": "CommonJS",
+    "target": "es2022",
+    "types": [],
+  
+
+
+    "strict": true,
+    
+    
+  }
+}

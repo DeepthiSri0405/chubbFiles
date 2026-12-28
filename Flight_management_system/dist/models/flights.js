@@ -1,0 +1,13 @@
+"use strict";
+let flightNumber = "AI202";
+let availableSeats = 45;
+let isAvailable = true;
+let airline = "Air India";
+let tickerPrice = 5500;
+let destinations = ["Pune", "Mumbai", "Delhi", "Bangalore"];
+let flightPrices = [4500, 5500, 6500];
+let flightRoutes = ["pune", "Delhi"];
+console.log(flightNumber);
+console.log(airline);
+console.log(destinations);
+console.log(flightRoutes);

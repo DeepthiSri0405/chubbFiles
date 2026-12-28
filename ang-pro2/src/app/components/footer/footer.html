@@ -1,0 +1,118 @@
+<!-- <p>footer works!</p> -->
+
+
+ <!-- property binding -->
+<!-- <input type="text" [value]="studentName">
+<br>
+<button [disabled]="isDisabled">{{buttonText}} </button>
+<br>
+<img [src]="imageURL" alt="" width="100" height="100"> -->
+
+
+<p>style binding</p>
+
+<h2>Students Records</h2>
+
+<button (click)="toggleMarks()">Toggle Marks</button>
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Course</th>
+      <th>Marks</th>
+      <th>Results</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+        <td [hidden]="!showMarks">{{ student.marks }}</td>
+        <td [style.background-color]="student.marks >= 90 ? 'lightgreen' : 'white'">
+          {{ getGrades(student.marks) }}
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>Student Attendance Dashboard</h2>
+
+<button (click)="toggleAttendance()">Show/Hide Attendance</button>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Course</th>
+      <th>Marks</th>
+      <th>Result</th>
+      <th>Active</th>
+      <th [hidden]="!showAttendance">Attendance</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.marks }}</td>
+        <td>{{ getGrades(student.marks) }}</td>
+        <td>{{ student.active ? 'Active' : 'Inactive' }}</td>
+
+        <td
+          [hidden]="!showAttendance"
+          [style.color]="
+            student.attendance > 75
+              ? 'green'
+              : student.attendance >= 60
+                ? 'orange'
+                : 'red'
+          "
+        >
+          {{ student.attendance }}%
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>Student Result Dashboard</h2>
+
+<button (click)="showPassedStudents()">Show Passed Students</button>
+<button (click)="showFailedStudents()">Show Failed Students</button>
+<button (click)="showAllStudents()">Show All Students</button>
+
+<p>Total students shown: {{ visibleStudents.length }}</p>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Marks</th>
+      <th>Result</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of visibleStudents; track student.id) {
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.marks }}</td>
+        <td [style.color]="student.marks >= 40 ? 'green' : 'red'">
+          {{ getResult(student.marks) }}
+        </td>
+        <td>
+          <button [disabled]="!student.active">View Details</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

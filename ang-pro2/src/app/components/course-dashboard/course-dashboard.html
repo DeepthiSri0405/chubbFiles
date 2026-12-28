@@ -1,0 +1,14 @@
+<h2>course-dashboard </h2>
+@for(course of courses;track course.name){
+    <section>
+        <h3>{{course.name}}</h3>
+        <p>Duration:{{course.duration}}</p>
+        <p>NO of projects:{{course.topics.length}}</p>
+
+        <ul>
+            @for(topic of course.topics;track topic){
+                <li>{{topic}}</li>
+            }
+        </ul>
+    </section>
+}

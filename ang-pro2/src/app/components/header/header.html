@@ -1,0 +1,72 @@
+<!-- <p>header works!</p>
+<h2>Total students: {{ students.length }}</h2>
+
+<ul>
+  @for (student of students; track student) {
+    <li>{{ student }}</li>
+  } @empty {
+    <li>No students found.</li>
+  }
+</ul> -->
+
+<!-- <button (click)="FilterStudents()">show angular students</button> -->
+<!-- <button (click)="getAllStudents()">show all students</button> -->
+<label>Select Course</label>
+<select [(ngModel)]="selectedCourse" (change)="FilterStudents()">
+<option value="All">All courses</option>
+@for(course of courses;track course){
+  <option [value]="course">{{course}}</option>
+}
+</select>
+<h2>Students records</h2>
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Course</th>
+      <th>Marks</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(student of students;track student.id){
+      <tr>
+        <td>{{student.id}}</td>
+        <td>{{student.name}}</td>
+        <td>{{student.course}}</td>
+        <td>{{student.marks}}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- printing products list -->
+ <h2>Products List</h2>
+ <label>Select Category</label>
+ <select id="category" [(ngModel)]="selectedCategory" (change)="FilterProducts()">
+  <option value="All">All categories</option>
+  @for(category of categories;track category){
+    <option [value]="category">{{category}}</option>
+  }
+ </select>
+ <p>Total products:{{products.length}}</p>
+ <table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+     @for (product of products; track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category }}</td>
+        <td>₹{{ product.price }}</td>
+      </tr>
+    }
+  </tbody>
+ </table>

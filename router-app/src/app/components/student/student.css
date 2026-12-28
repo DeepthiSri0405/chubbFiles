@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f2937;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  text-align: left;
+}
+
+th {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.empty-state {
+  text-align: center;
+}

@@ -1,0 +1,35 @@
+<h2>Student Management</h2>
+<p>Selected Course: {{ selectedCourse || 'All Courses' }}</p>
+
+<a [routerLink]="['/student']" [queryParams]="{course:'Angular'}">Angular Students</a>
+<a [routerLink]="['/student']" [queryParams]="{course:'python'}">Python Students</a>
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Course</th>
+        <th scope="col">Marks</th>
+        <th scope="col">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of students; track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.course }}</td>
+          <td>{{ item.marks }}</td>
+          <td><a [routerLink]="['/student', item.id]">View details</a></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td class="empty-state" colspan="5">No students found for this course.</td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+  <p>Total students:{{students.length}}</p>
+</div>

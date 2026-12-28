@@ -1,0 +1,32 @@
+<h2>shopping-cart </h2>
+@if(cartItems.length===0){
+    <p>cart is empty</p>
+}
+@else{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>SUbtotal</th>
+            </tr>
+        </thead>
+         <tbody>
+      @for (item of cartItems; track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>₹{{ item.price }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.price * item.quantity }}</td>
+        </tr>
+      }
+    </tbody>
+    </table>
+    <h3>GrandTOtal:{{grandTotal}}</h3>
+    @if(grandTotal>10000){
+        <p>you recieved a discount!</p>
+    }
+}
